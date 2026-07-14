@@ -17,12 +17,23 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 
 ## 🛠️ Installation:
 
-1. Save `duck_unpacker.sh` file to `/home/deck/.local/bin/`.
-2. Open **Konsole** and make the script executable by running:
+### Method 1: Via Terminal (Fastest)
+Open **Konsole** and run this command to automatically download and configure the script:
+```bash
+mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://githubusercontent.com && chmod +x ~/.local/bin/duck_unpacker.sh
+```
+
+### Method 2: Manual Download (.ZIP)
+1. Download the ZIP archive from [Releases](https://github.com) and extract it.
+2. Move the extracted `duck_unpacker.sh` file into the `/home/deck/.local/bin/` folder.
+3. Open **Konsole** and run this command to make the script executable:
    ```bash
-   chmod +x /home/deck/.local/bin/duck_unpacker.sh
+   chmod +x ~/.local/bin/duck_unpacker.sh
    ```
-3. Close the console, open the folder via Dolphin file manager, and **double-click** the `duck_unpacker.sh` file to automatically initialize the right-click menu!
+
+### Final Step:
+Open the folder `/home/deck/.local/bin/` via Dolphin file manager and **double-click** the `duck_unpacker.sh` file to initialize the right-click context menu.
+
 
 ---
 
@@ -44,12 +55,23 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 
 ### 🛠️ Инструкция:
 
-1. Сохраните файл `duck_unpacker.sh` в папку `/home/deck/.local/bin/`. *(Включите отображение скрытых файлов в Dolphin, если не видно папку .local)*.
-2. Откройте **Konsole** и выдайте права командой:
+### Способ 1: Через терминал (Быстрый)
+Откройте **Konsole** и выполните эту команду, чтобы автоматически скачать и настроить скрипт:
+```bash
+mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://githubusercontent.com && chmod +x ~/.local/bin/duck_unpacker.sh
+```
+
+### Способ 2: Вручную (.ZIP)
+1. Скачайте ZIP-архив из раздела [Releases](https://github.com) и распакуйте его.
+2. Перенесите распакованный файл `duck_unpacker.sh` в папку `/home/deck/.local/bin/`.
+3. Откройте **Konsole** и выполните эту команду, чтобы сделать скрипт исполняемым:
    ```bash
-   chmod +x /home/deck/.local/bin/duck_unpacker.sh
+   chmod +x ~/.local/bin/duck_unpacker.sh
    ```
-3. Закройте консоль, зайдите в эту папку через проводник Dolphin и сделайте **двойной клик** по файлу `duck_unpacker.sh` для его активации и интеграции в меню ПКМ!
+
+### Финальный шаг:
+Откройте папку `/home/deck/.local/bin/` через проводник Dolphin и **дважды нажмите** на файл `duck_unpacker.sh`, чтобы активировать меню правого клика.
+
 
 ---
 
@@ -72,10 +94,20 @@ Dieses Skript automatisiert das Entpacken, Mounten und Übertragen von PS1-Spiel
    
 ### 🛠️ Anleitung:
 
-1. Speichere die Datei `duck_unpacker.sh` im Pfad `/home/deck/.local/bin/`. *(Aktiviere „Ausgeblendete Dateien anzeigen“ in Dolphin, falls der Ordner .local unsichtbar ist)*.
-2. Öffne die **Konsole** und gib folgenden Befehl ein:
+### Methode 1: Über das Terminal (Am schnellsten)
+Öffnen Sie **Konsole** und führen Sie diesen Befehl aus, um das Skript automatisch herunterzuladen und zu konfigurieren:
+```bash
+mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://githubusercontent.com && chmod +x ~/.local/bin/duck_unpacker.sh
+```
+
+### Methode 2: Manueller Download (.ZIP)
+1. Laden Sie das ZIP-Archiv aus dem Bereich [Releases](https://github.com) herunter und entpacken Sie es.
+2. Verschieben Sie die entpackte Datei `duck_unpacker.sh` in den Ordner `/home/deck/.local/bin/`.
+3. Öffnen Sie **Konsole** und führen Sie diesen Befehl aus, um das Skript ausführbar zu machen:
    ```bash
-   chmod +x /home/deck/.local/bin/duck_unpacker.sh
+   chmod +x ~/.local/bin/duck_unpacker.sh
    ```
-3. Schließe die Konsole, öffne den Ordner über Dolphin und mache einen **Doppelklick** auf die Datei `duck_unpacker.s
-h`, um sie zu aktivieren!
+
+### Letzter Schritt:
+Öffnen Sie den Ordner `/home/deck/.local/bin/` über den Dolphin-Dateimanager und **doppelklicken** Sie auf die Datei `duck_unpacker.sh`, um das Kontextmenü zu initialisieren.
+
