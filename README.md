@@ -58,7 +58,7 @@ Open the folder `/home/deck/.local/bin/` via Dolphin file manager and **double-c
 ### Способ 1: Через терминал (Быстрый)
 Откройте **Konsole** и выполните эту команду, чтобы автоматически скачать и настроить скрипт:
 ```bash
-mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://githubusercontent.com && chmod +x ~/.local/bin/duck_unpacker.sh
+mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://github.com/German-Wejt-Update/Steam-Deck-DuckStation/blob/main/duck_unpacker.sh && chmod +x ~/.local/bin/duck_unpacker.sh
 ```
 
 ### Способ 2: Вручную (.ZIP)
