@@ -8,7 +8,7 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 
 ## 🛠️ How it works:
 
-1. **On Click:** The script integrates directly into the Dolphin right-click context menu under "Менеджер DuckStation".
+1. **On Click:** The script integrates directly into the Dolphin right-click context menu under "DuckStation Manager".
 2. **Path Setup:** On the first launch via "Перенести игру", it asks once where your PS1 games folder is, remembers it, and copies everything without extra windows.
 3. **Flexible Reassignment:** If your directory changes, the "Перенести игру в..." option allows you to reassign a new target path in just one click.
 4. **Smart Formats Handling:** Works perfectly with `.BIN` / `.CUE` file pairs, automatically synchronizing internal file declarations inside `.cue` files to fix Linux case-sensitivity issues.
@@ -73,7 +73,7 @@ Dieses Skript automatisiert das Entpacken, Mounten und Übertragen von PS1-Spiel
 
 ### 🛠️ Wie es funktioniert:
 
-1. **Integration:** Fügt ein dediziertes Untermenü „Менеджер DuckStation“ per Rechtsklick im Dolphin-Dateimanager hinzu.
+1. **Integration:** Fügt ein dediziertes Untermenü „DuckStation-Manager“ per Rechtsklick im Dolphin-Dateimanager hinzu.
 2. **Pfad-Setup:** Beim ersten Start fragt es einmalig nach dem Pfad zu deinem PS1-Spieleordner, merkt sich diesen und kopiert fortan alles ohne zusätzliche Fenster.
 3. **Flexibilität:** Wenn sich dein Ordner geändert hat, kannst du über die Option „Перенести игру в...“ mit nur einem Klick einen neuen Zielpfad festlegen.
 4. **Schreibweise-Fix für .CUE:** Funktioniert einwandfrei mit `.BIN` / `.CUE`-Verbindungen und synchronisiert intern deklarierte Dateinamen automatisch, um Linux-Probleme zu vermeiden.
