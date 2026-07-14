@@ -97,7 +97,7 @@ Dieses Skript automatisiert das Entpacken, Mounten und Übertragen von PS1-Spiel
 ### Methode 1: Über das Terminal (Am schnellsten)
 Öffnen Sie **Konsole** und führen Sie diesen Befehl aus, um das Skript automatisch herunterzuladen und zu konfigurieren:
 ```bash
-mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://githubusercontent.com/German-Wejt-Update/Steam-Deck-DuckStation/blob/main/duck_unpacker_de.sh && chmod +x ~/.local/bin/duck_unpacker.sh
+mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker_de.sh https://raw.githubusercontent.com/German-Wejt-Update/Steam-Deck-DuckStation/refs/heads/main/duck_unpacker_de.sh && chmod +x ~/.local/bin/duck_unpacker_de.sh
 ```
 
 ### Methode 2: Manueller Download (.ZIP)
