@@ -20,7 +20,7 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 ### Method 1: Via Terminal (Fastest)
 Open **Konsole** and run this command to automatically download and configure the script:
 ```bash
-mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://github.com/German-Wejt-Update/Steam-Deck-DuckStation/blob/main/duck_unpacker.sh && chmod +x ~/.local/bin/duck_unpacker.sh
+mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://githubusercontent.com/German-Wejt-Update/Steam-Deck-DuckStation/blob/main/duck_unpacker.sh && chmod +x ~/.local/bin/duck_unpacker.sh
 ```
 
 ### Method 2: Manual Download (.ZIP)
