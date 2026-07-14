@@ -1,5 +1,3 @@
-```bash
-
 #!/bin/bash
 # ==============================================================================
 # PROJECT: DuckStation ISO/BIN/CUE Unpacker & Mover (VFS-Engine)
@@ -183,4 +181,4 @@ if [ -n "$KONSOLE_VERSION" ]; then
     kill -9 $PPID 2>/dev/null
 else
     exit 0
-fi```
+fi
