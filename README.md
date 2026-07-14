@@ -12,7 +12,8 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 2. **Path Setup:** On the first launch via "Перенести игру", it asks once where your PS1 games folder is, remembers it, and copies everything without extra windows.
 3. **Flexible Reassignment:** If your directory changes, the "Перенести игру в..." option allows you to reassign a new target path in just one click.
 4. **Smart Formats Handling:** Works perfectly with `.BIN` / `.CUE` file pairs, automatically synchronizing internal file declarations inside `.cue` files to fix Linux case-sensitivity issues.
-5. **ISO Mount Support:** Mounts `.iso` images using loop devices via `udisksctl`, transfers data safely via `rsync`, and unmounts cleanly with auto-closing console behavior.
+5. **Background Transfer:** Safely moves data via `rsync` with a visual progress bar and cleanly auto-closes the console window when complete.
+
 
 ## 🛠️ Installation:
 
@@ -39,7 +40,7 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 2. **Автоматизация путей:** При первом запуске скрипт один раз спрашивает, где лежит ваша папка с играми PS1, запоминает её и дальше копирует всё без лишних окон.
 3. **Переназначение:** Пункт «Перенести игру в...» позволит в один клик переназначить новый путь, если ваша папка с играми изменилась.
 4. **Фикс .CUE регистра:** Идеально работает со связками `.BIN` / `.CUE`, автоматически исправляя внутренний регистр букв под строгие требования Linux-системы.
-5. **Поддержка ISO:** Безопасно монтирует `.iso` образы через `udisksctl`, переносит файлы с помощью `rsync` и сам закрывает окно консоли по завершении.
+5.  **Фоновый перенос:** Безопасно переносит файлы с помощью `rsync`, выводит прогресс-бар и сам закрывает окно консоли по завершении.
 
 ### 🛠️ Инструкция:
 
@@ -66,8 +67,9 @@ Dieses Skript automatisiert das Entpacken, Mounten und Übertragen von PS1-Spiel
 2. **Pfad-Setup:** Beim ersten Start fragt es einmalig nach dem Pfad zu deinem PS1-Spieleordner, merkt sich diesen und kopiert fortan alles ohne zusätzliche Fenster.
 3. **Flexibilität:** Wenn sich dein Ordner geändert hat, kannst du über die Option „Перенести игру в...“ mit nur einem Klick einen neuen Zielpfad festlegen.
 4. **Schreibweise-Fix für .CUE:** Funktioniert einwandfrei mit `.BIN` / `.CUE`-Verbindungen und synchronisiert intern deklarierte Dateinamen automatisch, um Linux-Probleme zu vermeiden.
-5. **ISO-Unterstützung:** Mountet `.iso`-Abbilder sicher via `udisksctl`, überträgt Daten per `rsync` und schließt das Konsolenfenster nach Abschluss automatisch.
+5. **Schnelle Übertragung:** Überträgt Daten sicher per `rsync`, zeigt eine schicke Fortschrittsanzeige im Terminal an und schließt das Konsolenfenster nach Abschluss automatisch.
 
+   
 ### 🛠️ Anleitung:
 
 1. Speichere die Datei `duck_unpacker.sh` im Pfad `/home/deck/.local/bin/`. *(Aktiviere „Ausgeblendete Dateien anzeigen“ in Dolphin, falls der Ordner .local unsichtbar ist)*.
