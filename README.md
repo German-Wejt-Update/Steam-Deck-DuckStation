@@ -1,5 +1,3 @@
-# Steam-Deck-DuckStation
-
 # Steam Deck DuckStation Manager Script
 
 A Bash script that integrates into the Dolphin context menu to automatically unpack, mount, and transfer PS1 game images to your emulator folder in two clicks.
