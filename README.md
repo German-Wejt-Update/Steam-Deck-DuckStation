@@ -17,13 +17,7 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 
 ## 🛠️ Installation:
 
-### Method 1: Via Terminal (Fastest)
-Open **Konsole** and run this command to automatically download and configure the script:
-```bash
-mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh https://githubusercontent.com/German-Wejt-Update/Steam-Deck-DuckStation/blob/main/duck_unpacker.sh && chmod +x ~/.local/bin/duck_unpacker.sh
-```
-
-### Method 2: Manual Download (.ZIP)
+### Method 1: Manual Download (.ZIP)
 1. Download the ZIP archive from [Releases](https://github.com) and extract it.
 2. Move the extracted `duck_unpacker.sh` file into the `/home/deck/.local/bin/` folder.
 3. Open **Konsole** and run this command to make the script executable:
@@ -55,13 +49,7 @@ Open the folder `/home/deck/.local/bin/` via Dolphin file manager and **double-c
 
 ### 🛠️ Инструкция:
 
-### Способ 1: Через терминал (Быстрый)
-Откройте **Konsole** и выполните эту команду, чтобы автоматически скачать и настроить скрипт:
-```bash
-mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker.sh ://githubusercontent.com/German-Wejt-Update/Steam-Deck-DuckStation/main/duck_unpacker.sh && chmod +x ~/.local/bin/duck_unpacker.sh
-```
-
-### Способ 2: Вручную (.ZIP)
+### Способ 1: Вручную (.ZIP)
 1. Скачайте ZIP-архив из раздела [Releases](https://github.com) и распакуйте его.
 2. Перенесите распакованный файл `duck_unpacker.sh` в папку `/home/deck/.local/bin/`.
 3. Откройте **Konsole** и выполните эту команду, чтобы сделать скрипт исполняемым:
@@ -94,13 +82,7 @@ Dieses Skript automatisiert das Entpacken, Mounten und Übertragen von PS1-Spiel
    
 ### 🛠️ Anleitung:
 
-### Methode 1: Über das Terminal (Am schnellsten)
-Öffnen Sie **Konsole** und führen Sie diesen Befehl aus, um das Skript automatisch herunterzuladen und zu konfigurieren:
-```bash
-mkdir -p ~/.local/bin && wget -O ~/.local/bin/duck_unpacker_de.sh https://raw.githubusercontent.com/German-Wejt-Update/Steam-Deck-DuckStation/refs/heads/main/duck_unpacker_de.sh && chmod +x ~/.local/bin/duck_unpacker_de.sh
-```
-
-### Methode 2: Manueller Download (.ZIP)
+### Methode 1: Manueller Download (.ZIP)
 1. Laden Sie das ZIP-Archiv aus dem Bereich [Releases](https://github.com) herunter und entpacken Sie es.
 2. Verschieben Sie die entpackte Datei `duck_unpacker.sh` in den Ordner `/home/deck/.local/bin/`.
 3. Öffnen Sie **Konsole** und führen Sie diesen Befehl aus, um das Skript ausführbar zu machen:
