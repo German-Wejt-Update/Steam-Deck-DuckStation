@@ -4,7 +4,7 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 
 🔗 Full guide and discussion on Reddit [(https://reddit.com)]
 
-🔗 Link to the YouTube video demonstrating how the script works [(https://youtu.be)]
+🔗 Link to the YouTube video demonstrating how the script works [(https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9)]
 
 ## 🛠️ How it works:
 
@@ -31,7 +31,7 @@ A Bash script that integrates into the Dolphin context menu to automatically unp
 
 🔗 Ссылка на гайд и дискуссию на Reddit [(https://reddit.com)]
 
-🔗 Ссылка на видео с демонстрацией работы данного скрипта [(https://youtu.be)]
+🔗 Ссылка на видео с демонстрацией работы данного скрипта [(https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9)]
 
 ### 🛠️ Как это работает:
 
@@ -58,7 +58,7 @@ Dieses Skript automatisiert das Entpacken, Mounten und Übertragen von PS1-Spiel
 
 🔗 Link zum Leitfaden und zur Diskussion auf Reddit [(https://reddit.com)]
 
-🔗 Link zum Video, das die Funktionsweise des Skripts zeigt [(https://youtu.be)]
+🔗 Link zum Video, das die Funktionsweise des Skripts zeigt [(https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9)]
 
 ### 🛠️ Wie es funktioniert:
 
