@@ -2,7 +2,7 @@
 
 A Bash script that integrates into the Dolphin context menu to automatically unpack, mount, and transfer PS1 game images to your emulator folder in two clicks.
 
-🔗 Full guide and discussion on Reddit [(https://reddit.com)]
+🔗 Full guide and discussion on Reddit [(https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)]
 
 🔗 Link to the YouTube video demonstrating how the script works [(https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9)]
 
@@ -35,7 +35,7 @@ Open the folder `/home/deck/.local/bin/` via Dolphin file manager and **double-c
 
 Этот скрипт решает проблему ручного переноса и распаковки образов игр PlayStation 1 для эмулятора DuckStation на Steam Deck.
 
-🔗 Ссылка на гайд и дискуссию на Reddit [(https://reddit.com)]
+🔗 Ссылка на гайд и дискуссию на Reddit [(https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)]
 
 🔗 Ссылка на видео с демонстрацией работы данного скрипта [(https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9)]
 
@@ -67,7 +67,7 @@ Open the folder `/home/deck/.local/bin/` via Dolphin file manager and **double-c
 
 Dieses Skript automatisiert das Entpacken, Mounten und Übertragen von PS1-Spieledateien direkt in den Emulator-Ordner für DuckStation auf dem Steam Deck.
 
-🔗 Link zum Leitfaden und zur Diskussion auf Reddit [(https://reddit.com)]
+🔗 Link zum Leitfaden und zur Diskussion auf Reddit [(https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)]
 
 🔗 Link zum Video, das die Funktionsweise des Skripts zeigt [(https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9)]
 
