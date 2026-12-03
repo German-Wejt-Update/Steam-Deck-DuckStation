@@ -54,6 +54,8 @@ T_FMT_ISO="Формат: ISO, монтирую образ"
 T_CUE_FOR_BIN="Найден .cue для этого .bin:"
 T_TRACKS_OK="Все треки найдены, чужие файлы не берутся"
 T_TRACK_MISSING="Трек из .cue не найден рядом с ним:"
+T_TRACK_MAPPED="В .cue трек назван иначе, беру файл игры:"
+T_TRACK_EXTRA="Беру файл игры, которого нет в .cue:"
 T_MISSING_WARN="Игра перенесена, но в папке с ней не нашлось треков из .cue. Без них игра может не запуститься:"
 T_CUE_EMPTY="В .cue нет строк FILE, переношу только сам .cue"
 T_MOUNTED="Образ смонтирован:"
@@ -798,7 +800,12 @@ fix_cue() {
         fi
         if [ -n "$name" ] && [ ! -f "$dir/$name" ]; then
             base=${name##*/}; base=${base##*\\}
-            if real=$(find_ci "$dir" "$base"); then
+            if [ -n "${RENAME_MAP[$name]}" ] && [ -f "$dir/${RENAME_MAP[$name]}" ]; then
+                real="$dir/${RENAME_MAP[$name]}"
+            else
+                real=$(find_ci "$dir" "$base") || real=""
+            fi
+            if [ -n "$real" ]; then
                 real=$(basename "$real")
                 if [ "$real" != "$name" ]; then
                     line="${pre}${real}${post}"; changed=$((changed + 1))
@@ -814,6 +821,43 @@ fix_cue() {
         rm -f "$tmp"
         log_ok "$T_CUE_OK"
     fi
+}
+
+declare -A RENAME_MAP=()
+
+add_copy() {
+    local q
+    for q in "${COPY_LIST[@]}"; do [ "$q" == "$1" ] && return 0; done
+    COPY_LIST+=("$1")
+}
+
+# files of this game that the .cue doesn't name correctly: names start with the .cue name,
+# are not .cue files, are not already taken, and don't belong to another .cue in the folder
+# ("Crash Bandicoot 2.bin" belongs to "Crash Bandicoot 2.cue", not to "Crash Bandicoot.cue")
+game_files() {
+    local cue="$1" dir base_lc f n n_lc c cb owned q t
+    local -a others=() other_tracks=()
+    dir=$(dirname "$cue"); base_lc=$(basename "$cue"); base_lc=${base_lc%.*}; base_lc=${base_lc,,}
+    shopt -s nullglob nocaseglob
+    for c in "$dir"/*.cue; do
+        [ "$c" == "$cue" ] && continue
+        cb=$(basename "$c"); cb=${cb%.*}; others+=("${cb,,}")
+        while IFS= read -r t; do other_tracks+=("${t,,}"); done < <(cue_tracks "$c")
+    done
+    for f in "$dir"/*; do
+        [ -f "$f" ] || continue
+        n=$(basename "$f"); n_lc=${n,,}
+        [[ "$n_lc" == *.cue || "$n_lc" == *.m3u ]] && continue
+        [[ "$n_lc" == "$base_lc"* ]] || continue
+        owned=0
+        for q in "${COPY_LIST[@]}"; do [ "$q" == "$f" ] && owned=1; done
+        for t in "${other_tracks[@]}"; do [ "$t" == "$n_lc" ] && owned=1; done
+        for cb in "${others[@]}"; do
+            ((${#cb} > ${#base_lc})) && [[ "$n_lc" == "$cb"* ]] && owned=1
+        done
+        ((owned)) || printf '%s\n' "$f"
+    done | sort -V
+    shopt -u nullglob nocaseglob
 }
 
 # =================================================================
@@ -859,22 +903,54 @@ if [ "$EXT_LC" = cue ] || [ "$EXT_LC" = bin ]; then
                 if [ "${t,,}" == "${FILE_NAME,,}" ]; then CUE_SRC="$c"; break 2; fi
             done < <(cue_tracks "$c")
         done
+        if [ -z "$CUE_SRC" ]; then              # no .cue lists this .bin: take the .cue whose name is the
+            best=0                               # longest beginning of the .bin name ("Tekken 3 (Track 2).bin" -> "Tekken 3.cue")
+            for c in "${cands[@]}"; do
+                cb=$(basename "$c"); cb=${cb%.*}; cb=${cb,,}
+                if [[ "${BASE_NAME,,}" == "$cb"* ]] && ((${#cb} > best)); then CUE_SRC="$c"; best=${#cb}; fi
+            done
+        fi
         [ -n "$CUE_SRC" ] && log_info "$T_CUE_FOR_BIN ${W}$(basename "$CUE_SRC")${NC}"
     fi
 
     if [ -n "$CUE_SRC" ]; then
         COPY_LIST+=("$CUE_SRC")
         mapfile -t TRACKS < <(cue_tracks "$CUE_SRC")
-        missing=0
+        CUE_DIR=$(dirname "$CUE_SRC")
+        missing_tracks=()
         for t in "${TRACKS[@]}"; do
-            if p=$(find_ci "$(dirname "$CUE_SRC")" "$t"); then
-                dup=0
-                for q in "${COPY_LIST[@]}"; do [ "$q" == "$p" ] && dup=1; done
-                ((dup)) || COPY_LIST+=("$p")
+            if p=$(find_ci "$CUE_DIR" "$t"); then
+                add_copy "$p"
             else
-                log_warn "$T_TRACK_MISSING ${W}${t}${NC}"; missing=$((missing + 1)); MISSING_LIST+="
-$t"
+                missing_tracks+=("$t")
             fi
+        done
+        if ((${#missing_tracks[@]} > 0)); then
+            # the .cue names files that aren't there (renamed game): look for this game's own files
+            mapfile -t spare_all < <(game_files "$CUE_SRC")
+            spare=(); extras=()
+            for f in "${spare_all[@]}"; do
+                case "${f,,}" in
+                    *.bin|*.img|*.iso|*.wav|*.flac|*.ape|*.mp3|*.ogg) spare+=("$f") ;;
+                    *) extras+=("$f") ;;                       # .sbi, .sub and other companions
+                esac
+            done
+            for f in "${extras[@]}"; do add_copy "$f"; done
+            if ((${#spare[@]} == ${#missing_tracks[@]})); then
+                for i in "${!missing_tracks[@]}"; do
+                    add_copy "${spare[i]}"
+                    RENAME_MAP["${missing_tracks[i]}"]=$(basename "${spare[i]}")
+                    log_warn "$T_TRACK_MAPPED ${W}${missing_tracks[i]}${NC} → ${W}$(basename "${spare[i]}")${NC}"
+                done
+                missing_tracks=()
+            else
+                for f in "${spare[@]}"; do add_copy "$f"; log_warn "$T_TRACK_EXTRA ${W}$(basename "$f")${NC}"; done
+            fi
+        fi
+        missing=${#missing_tracks[@]}
+        for t in "${missing_tracks[@]}"; do
+            log_warn "$T_TRACK_MISSING ${W}${t}${NC}"; MISSING_LIST+="
+$t"
         done
         if ((${#TRACKS[@]} == 0)); then
             log_warn "$T_CUE_EMPTY"
