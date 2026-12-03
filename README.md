@@ -24,7 +24,7 @@
 
 **Unpacker DuckStation** is a Bash script for Steam Deck that adds a Dolphin right-click menu for PS1 games. Two clicks, and the game goes straight into your DuckStation games folder: no manual copying, no broken `.cue` files.
 
-🎬 [Video on YouTube](https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9) · 💬 [Guide and discussion on Reddit](https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)
+🎬 [Video on YouTube](https://youtu.be/6sJsN9Xrzj0) · 💬 [Guide and discussion on Reddit](https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)
 
 ### Features
 - **Dolphin menu:** right-click a `.cue`, `.bin` or `.iso` → **DuckStation Manager** → **Move game** / **Move to...**
@@ -53,7 +53,7 @@
 
 **Unpacker DuckStation** — Bash-скрипт для Steam Deck, который добавляет в меню правой кнопки Dolphin пункты для игр PS1. Два нажатия, и игра сразу оказывается в папке игр DuckStation: без ручного копирования и без сломанных `.cue`.
 
-🎬 [Видео на YouTube](https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9) · 💬 [Гайд и обсуждение на Reddit](https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)
+🎬 [Видео на YouTube](https://youtu.be/6sJsN9Xrzj0) · 💬 [Гайд и обсуждение на Reddit](https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)
 
 ### Возможности
 - **Меню Dolphin:** правой кнопкой по `.cue`, `.bin` или `.iso` → **Менеджер DuckStation** → **Переместить игру** / **Переместить в...**
@@ -82,7 +82,7 @@
 
 **Unpacker DuckStation** ist ein Bash-Skript für das Steam Deck, das im Rechtsklick-Menü von Dolphin Einträge für PS1-Spiele hinzufügt. Zwei Klicks, und das Spiel landet direkt im DuckStation-Spieleordner: ohne manuelles Kopieren und ohne kaputte `.cue`-Dateien.
 
-🎬 [Video auf YouTube](https://youtu.be/3xMX0rM-zkM?is=vpn2vcLXf3haQZc9) · 💬 [Anleitung und Diskussion auf Reddit](https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)
+🎬 [Video auf YouTube](https://youtu.be/6sJsN9Xrzj0) · 💬 [Anleitung und Diskussion auf Reddit](https://www.reddit.com/r/SteamDeck/comments/1uwjwa0/simplify_retrogaming_on_steam_deck_copy_ps1_games/)
 
 ### Funktionen
 - **Dolphin-Menü:** Rechtsklick auf `.cue`, `.bin` oder `.iso` → **DuckStation-Manager** → **Spiel verschieben** / **Verschieben nach...**
