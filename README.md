@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/German-Wejt-Update/Steam-Deck-DuckStation?label=download&style=for-the-badge&color=f5a623" alt="Download"></a>
+  <a href="https://github.com/German-Wejt-Update/Steam-Deck-DuckStation/releases/latest"><img src="https://img.shields.io/github/v/release/German-Wejt-Update/Steam-Deck-DuckStation?label=download&style=for-the-badge&color=f5a623" alt="Download"></a>
   <img src="https://img.shields.io/badge/Steam%20Deck-SteamOS-1a9fff?style=for-the-badge&logo=steamdeck&logoColor=white" alt="Steam Deck">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="MIT">
 </p>
 
 <p align="center">
-  <a href="#english">English</a> · <a href="#русский">Русский</a> · <a href="#deutsch">Deutsch</a>
+  <a href="#english">English</a> · <a href="#russian">Русский</a> · <a href="#german">Deutsch</a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 - **Safe for SteamOS updates:** everything lives in your home folder; nothing is installed into the system.
 
 ### Install
-1. Download the ZIP for your language from **[Releases](../../releases/latest)** and unpack it.
+1. Download the ZIP for your language from **[Releases](https://github.com/German-Wejt-Update/Steam-Deck-DuckStation/releases/latest)** and unpack it.
 2. Put `duck_unpacker.sh` into `/home/deck/.local/bin/` (in Dolphin press **Ctrl+H** to see hidden folders).
 3. Right-click the file → **Properties** → **Permissions** → tick **Is executable**.
 4. Double-click `duck_unpacker.sh` once: the right-click menu is installed.
@@ -47,7 +47,7 @@
 
 ---
 
-<a id="русский"></a>
+<a id="russian"></a>
 
 ## Русский
 
@@ -65,7 +65,7 @@
 - **Не боится обновлений SteamOS:** всё лежит в домашней папке, в систему ничего не ставится.
 
 ### Установка
-1. Скачайте ZIP на своём языке в разделе **[Releases](../../releases/latest)** и распакуйте.
+1. Скачайте ZIP на своём языке в разделе **[Releases](https://github.com/German-Wejt-Update/Steam-Deck-DuckStation/releases/latest)** и распакуйте.
 2. Положите `duck_unpacker.sh` в `/home/deck/.local/bin/` (в Dolphin нажмите **Ctrl+H**, чтобы увидеть скрытые папки).
 3. Правой кнопкой по файлу → **Свойства** → **Права** → галочка **Является исполняемым**.
 4. Один раз дважды нажмите на `duck_unpacker.sh`: меню правой кнопки установится.
@@ -76,7 +76,7 @@
 
 ---
 
-<a id="deutsch"></a>
+<a id="german"></a>
 
 ## Deutsch
 
@@ -94,7 +94,7 @@
 - **Sicher bei SteamOS-Updates:** alles liegt im Home-Ordner, nichts wird ins System installiert.
 
 ### Installation
-1. ZIP in deiner Sprache unter **[Releases](../../releases/latest)** herunterladen und entpacken.
+1. ZIP in deiner Sprache unter **[Releases](https://github.com/German-Wejt-Update/Steam-Deck-DuckStation/releases/latest)** herunterladen und entpacken.
 2. `duck_unpacker.sh` nach `/home/deck/.local/bin/` legen (in Dolphin **Strg+H** für versteckte Ordner).
 3. Rechtsklick auf die Datei → **Eigenschaften** → **Berechtigungen** → **Ausführbar** anhaken.
 4. `duck_unpacker.sh` einmal doppelklicken: das Rechtsklick-Menü wird installiert.
