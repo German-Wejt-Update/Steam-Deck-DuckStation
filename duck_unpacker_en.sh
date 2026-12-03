@@ -54,6 +54,7 @@ T_FMT_ISO="Format: ISO, mounting the image"
 T_CUE_FOR_BIN="Found the .cue for this .bin:"
 T_TRACKS_OK="All tracks found, other games' files are left alone"
 T_TRACK_MISSING="Track from the .cue not found next to it:"
+T_TRACK_ECM="Track is ECM-compressed, moving it as is:"
 T_TRACK_MAPPED="The .cue names this track differently, taking the game file:"
 T_TRACK_EXTRA="Taking a game file not listed in the .cue:"
 T_MISSING_WARN="The game was moved, but some tracks listed in the .cue were not found next to it. The game may not start without them:"
@@ -727,8 +728,9 @@ stream_rsync() {
     while IFS= read -r -d $'\r' chunk || [ -n "$chunk" ]; do
         mapfile -t parts <<< "$chunk"
         for part in "${parts[@]}"; do
-            if [[ "$part" =~ ^[[:space:]]*([0-9,]+)[[:space:]]+([0-9]{1,3})%[[:space:]]+([^[:space:]]+)[[:space:]]+([0-9]+:[0-9]{2}:[0-9]{2}) ]]; then
-                printf '%s|%s|%s|%s\n' "${BASH_REMATCH[1]//,/}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[4]}" > "$PROG_FILE"
+            # bytes may use "," "." or spaces as thousands separators, depending on the system language
+            if [[ "$part" =~ ^[[:space:]]*([0-9][0-9.,\ ]*)[[:space:]]+([0-9]{1,3})%[[:space:]]+([^[:space:]]+)[[:space:]]+([0-9]+:[0-9]{2}:[0-9]{2}) ]]; then
+                printf '%s|%s|%s|%s\n' "${BASH_REMATCH[1]//[^0-9]/}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[4]}" > "$PROG_FILE"
             elif [[ -n "${part// }" && "$part" != */ && "$part" != "sending incremental file list" ]]; then
                 printf '  %s▸%s %s%s%s\n' "$PG" "$NC" "$DIM" "${part:0:LOG_W}" "$NC"
             fi
@@ -921,6 +923,9 @@ if [ "$EXT_LC" = cue ] || [ "$EXT_LC" = bin ]; then
         for t in "${TRACKS[@]}"; do
             if p=$(find_ci "$CUE_DIR" "$t"); then
                 add_copy "$p"
+            elif p=$(find_ci "$CUE_DIR" "$t.ecm"); then     # track packed with ECM (X.bin -> X.bin.ecm)
+                add_copy "$p"
+                log_info "$T_TRACK_ECM ${W}$(basename "$p")${NC}"
             else
                 missing_tracks+=("$t")
             fi
@@ -985,14 +990,14 @@ $DEST"
 # ---------------- STAGE 2: transfer ----------------
 begin_stage 2 "$TOTAL" rsync
 if [ -n "$ISO_MOUNT" ]; then
-    rsync -rlt --chmod=Du+rwx,Fu+rw --info=name1,progress2 "$ISO_MOUNT/" "$DEST/" 2>&1 | stream_rsync
+    LC_NUMERIC=C rsync -rlt --chmod=Du+rwx,Fu+rw --info=name1,progress2 "$ISO_MOUNT/" "$DEST/" 2>&1 | stream_rsync
     rc=${PIPESTATUS[0]}
     sync
     udisksctl unmount -b "$LOOP_DEV" --no-user-interaction &>/dev/null
     udisksctl loop-delete -b "$LOOP_DEV" --no-user-interaction &>/dev/null
     LOOP_DEV=""
 else
-    rsync -t --chmod=Fu+rw --info=name1,progress2 -- "${COPY_LIST[@]}" "$DEST/" 2>&1 | stream_rsync
+    LC_NUMERIC=C rsync -t --chmod=Fu+rw --info=name1,progress2 -- "${COPY_LIST[@]}" "$DEST/" 2>&1 | stream_rsync
     rc=${PIPESTATUS[0]}
     sync
 fi
